@@ -1,0 +1,18 @@
+# Local credentials
+.env
+.env.*
+*.pem
+*.key
+.venv/
+
+# Python and player dependencies
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+
+# Optional live runs
+repeat.json
+new_runs/
+.DS_Store
+Thumbs.db
