@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.mp4 binary
+runs/*.json -text
+demo/index.html -text linguist-generated=true
