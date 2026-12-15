@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+    />
+    <title>Jev’s Screen · The TypeSafe logo hunt</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background: #090a11;
+        color: #f7f6f3;
+        font-family: Arial, Helvetica, sans-serif;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        --mint: #85f2d0;
+        --soft: #bcbcca;
+        --pink: #ff548d;
+        --line: #30313f;
+      }
+      main {
+        width: min(1240px, 96vw);
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(364px, 1fr);
+        align-items: start;
+        gap: clamp(18px, 3vw, 52px);
+        margin: 26px auto;
+      }
+      section,
+      aside {
+        min-width: 0;
+      }
+      #player {
+        width: min(100%, max(560px, 100vh - 136px));
+        margin: 0 auto;
+        align-self: center;
+      }
+      #movie {
+        width: 100%;
+        aspect-ratio: 1;
+        display: block;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      #playbar {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 12px 5% 0;
+      }
+      button,
+      input {
+        font: inherit;
+        accent-color: var(--mint);
+        cursor: pointer;
+      }
+      button {
+        font-size: 15px;
+        color: inherit;
+        background: none;
+        border: 0;
+        border-radius: 9px;
+        padding: 12px;
+        min-height: 44px;
+      }
+      button:hover {
+        background: #222433;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--mint);
+        outline-offset: 3px;
+      }
+      #seek {
+        display: block;
+        margin: 0;
+        flex: 1;
+        width: 0;
+        min-width: 20px;
+        height: 44px;
+      }
+      #play,
+      #experiment {
+        color: #0a1212;
+        background: var(--mint);
+        font-weight: bold;
+      }
+      #play {
+        min-width: 76px;
+      }
+      #play:hover,
+      #experiment:hover {
+        background: #b6ffe7;
+      }
+      #clock,
+      small,
+      .eyebrow,
+      .time,
+      .meter,
+      #rank {
+        font-family: Consolas, "Courier New", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      #clock {
+        font-size: 14px;
+        color: var(--soft);
+        white-space: nowrap;
+      }
+      aside {
+        padding: 24px 0 16px clamp(24px, 3vw, 44px);
+        border-left: 1px solid var(--line);
+        align-self: center;
+      }
+      .eyebrow {
+        font-size: 13px;
+        letter-spacing: 1.3px;
+        color: var(--mint);
+        display: block;
+        text-transform: uppercase;
+      }
+      #context {
+        margin-bottom: 17px;
+      }
+      #context h1,
+      #lab h2 {
+        font-size: clamp(27px, 2.65vw, 38px);
+        letter-spacing: -1.5px;
+        margin: 14px 0 11px;
+        line-height: 1.08;
+      }
+      p {
+        font-size: 16px;
+        color: var(--soft);
+        margin: 0;
+        line-height: 1.48;
+      }
+      #context p {
+        min-height: 7.4em;
+      }
+      #nav {
+        display: grid;
+        gap: 3px;
+        margin: 0 0 18px;
+      }
+      #nav button {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 11px 14px;
+        text-align: left;
+        font-weight: 500;
+        font-size: 16px;
+      }
+      #nav button[aria-pressed="true"] {
+        background: #1a2829;
+        color: var(--mint);
+      }
+      #nav button[aria-pressed="true"]::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: var(--mint);
+        border-radius: 50%;
+        margin-left: auto;
+      }
+      .time {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      #nav button[aria-pressed="true"] .time {
+        color: var(--mint);
+      }
+      #experiment,
+      #back {
+        width: 100%;
+        font-size: 16px;
+      }
+      #back {
+        border: 1px solid var(--line);
+        margin-top: 14px;
+      }
+      #lab h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      #rank {
+        color: var(--mint);
+        font-size: 31px;
+      }
+      #tops {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 16px 0;
+        text-align: center;
+      }
+      #tops canvas {
+        width: 100%;
+        display: block;
+      }
+      #tops small {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      #tops .hit {
+        color: var(--mint);
+      }
+      #tops div {
+        border-radius: 8px;
+        background: #171825;
+        padding: 6px 4px 8px;
+      }
+      #traits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 10px;
+      }
+      #traits label {
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        gap: 7px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      #traits input {
+        margin: 0;
+        width: 17px;
+        height: 17px;
+        flex: none;
+      }
+      #traits input:checked + span {
+        color: var(--mint);
+      }
+      #tools {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      #tools button {
+        background: #202131;
+        flex: 1;
+        padding: 8px;
+      }
+      #tools button:hover,
+      #back:hover {
+        background: #313243;
+      }
+      #lab p {
+        font-size: 15px;
+      }
+      .hint {
+        margin: 10px 0;
+        color: var(--soft);
+        font-size: 14px;
+      }
+      #condition {
+        font-size: 14px;
+        display: block;
+        color: var(--soft);
+      }
+      @media (max-width: 880px) {
+        main {
+          grid-template-columns: 1fr;
+          max-width: 640px;
+          width: 100%;
+          gap: 24px;
+          margin: 0 auto 16px;
+        }
+        aside {
+          padding: 26px 0 0;
+          border-left: 0;
+          border-top: 1px solid var(--line);
+          margin: 0 6%;
+        }
+        #context p {
+          min-height: auto;
+        }
+        #context h1 {
+          font-size: 29px;
+        }
+        #playbar {
+          padding: 0 5%;
+          gap: 9px;
+        }
+        #clock {
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 410px) {
+        #play {
+          min-width: 64px;
+          padding: 8px;
+        }
+        #clock .total {
+          display: none;
+        }
+        #traits label {
+          font-size: 13px;
+        }
+        #tops small {
+          font-size: 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="player" aria-label="Jev’s Screen, recorded logo search">
+        <canvas
+          width="1080"
+          height="1080"
+          id="movie"
+          aria-label="Replay of Jev screening 1,449 symbols in the TypeSafe AI puzzle. Select a chapter to read its description."
+          >Your browser needs Canvas to display the replay.</canvas
+        >
+        <div id="playbar">
+          <button id="play" type="button">Play</button>
+          <input
+            type="range"
+            min="0"
+            max="28"
+            step="0.01"
+            value="0"
+            id="seek"
+            aria-label="Replay time in seconds"
+          />
+          <span id="clock">0:00<span class="total"> / 0:28</span></span>
+        </div>
+      </section>
+      <aside>
+        <div id="readout">
+          <div id="context" aria-live="polite">
+            <span id="step" class="eyebrow">Recorded run · 01 / 06</span>
+            <h1 id="heading">Read the logo</h1>
+            <p id="why">The replay is loading.</p>
+          </div>
+          <nav id="nav" aria-label="Jump to a chapter"></nav>
+          <button type="button" id="experiment">Try changing the fingerprint →</button>
+        </div>
+        <div id="lab" hidden>
+          <span class="eyebrow">Local experiment</span>
+          <h2 aria-live="polite">Logo rank <span id="rank">#1</span></h2>
+          <p id="condition"></p>
+          <div id="tops" aria-label="Top four symbols with Tanimoto scores"></div>
+          <p>
+            Toggle a trait to rerank all 1,449 symbols. This changes only the local search. Jev’s
+            recorded decisions stay fixed.
+          </p>
+          <div id="traits" role="group" aria-label="Twelve fingerprint answers"></div>
+          <div id="tools">
+            <button type="button" id="restore">Jev’s answers</button
+            ><button type="button" id="shuffle">Shuffle</button>
+          </div>
+          <button type="button" id="back">← Back to the replay</button>
+        </div>
+      </aside>
+    </main>
+    <script>
+      /* FILM */
+    </script>
+  </body>
+</html>
