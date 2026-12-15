@@ -1,0 +1,74 @@
+{
+  "model": "jev-1.14.0",
+  "count": 1448,
+  "query": [
+    0.74,
+    0.08,
+    0.46,
+    0.83,
+    0.59,
+    0.92,
+    0.04,
+    0.08,
+    0.12,
+    0.41,
+    0.02,
+    0.02
+  ],
+  "traits": [
+    "portrait",
+    "landscape",
+    "one",
+    "two",
+    "four",
+    "connected",
+    "vertical",
+    "horizontal",
+    "halfturn",
+    "center",
+    "filled",
+    "round"
+  ],
+  "primary": [
+    941,
+    1406,
+    1023,
+    161
+  ],
+  "similarities": [
+    0.40746653692453483,
+    0.4057394560715013,
+    0.3662161724509306,
+    0.3573163738726999
+  ],
+  "winner": null,
+  "inspected": 7,
+  "mask_ids": {
+    "941": "57ff774142284a405989f21684f6b404bd268c5b99756c45648d9bf4b2dad234",
+    "1406": "59dd703f9d958b7bd805c7bd8c23fd4dc8af54e17b7651d55ff60c382406c3a4",
+    "1023": "e70322fee46fcd193985279f927e4077b8fe7f1232ae617d5d4f2e1ddf42f199",
+    "161": "b37c866792778a59951923fdd5db4df8f135966d1e78cc687bc1070c7a3a14fe",
+    "86": "fd20ed66cc30574722c6a8640dec34b9a27a8097f447e9797dfc1cdc2b48b980",
+    "509": "9adc98e36d032399f279ce54bdb8e836e10188e3889683e5b7f2f9dcdd22963f",
+    "1084": "4c12c4a7a25d94556fcf19f2dda1faaff673af459ebf209366247d12e4c0006f"
+  },
+  "scores": [
+    0.01,
+    0.04,
+    0.03,
+    0.04
+  ],
+  "lead": 1406,
+  "calls": 4,
+  "questions": 18,
+  "decoys": [
+    86,
+    509,
+    1084
+  ],
+  "choice": null,
+  "withdrawal": null,
+  "reason": "lead_rejected",
+  "xy": null,
+  "mode": "live"
+}
